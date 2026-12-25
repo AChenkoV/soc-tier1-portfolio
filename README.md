@@ -1,4 +1,4 @@
-# 🛡️ SOC Tier 1 Analyst Portfolio
+# 🛡️ SOC Tier 1 Analyst Portfolio | A. ChenkoV
 
 <p align="center">
   <strong>Blue Team · Alert Triage · Windows Telemetry · Network Analysis · Detection · Python Automation</strong><br/>
@@ -16,7 +16,7 @@
 **A. ChenkoV** · Odesa, Ukraine · Open to remote Junior SOC / SOC Tier 1 opportunities
 
 > **Recruiters:** start with the [Recruiter Brief](./RECRUITER_BRIEF.md).  
-> **Contact:** Telegram [@A_ChenkoV](https://t.me/A_ChenkoV) — please verify this handle is current before relying on it.
+> **Contact:** Telegram [@A_ChenkoV](https://t.me/A_ChenkoV)
 
 ---
 
@@ -95,6 +95,45 @@ python -m unittest discover -s tests -v
 python -m py_compile automation-scripts/soc_auto_triage.py
 ```
 
+## Investigation workflow
+
+The diagram below is a **conceptual analyst workflow**, not a claim that every source or platform is currently deployed in this repository.
+
+```text
+ Windows endpoint telemetry       Linux authentication logs
+ (Security / Sysmon events)        (auth.log / journal)
+              \                         /
+               \                       /
+                v                     v
+             +---------------------------+
+             |      Alert validation     |
+             |  source · host · identity |
+             +-------------+-------------+
+                           |
+              +------------+------------+
+              |                         |
+              v                         v
+    +---------------------+   +----------------------+
+    | Endpoint / log      |   | Network / PCAP review|
+    | event correlation   |   | DNS · HTTP · TLS     |
+    +----------+----------+   +-----------+----------+
+               |                          |
+               +------------+-------------+
+                            |
+                            v
+                 +----------------------+
+                 | Threat-intel context |
+                 | VT / AbuseIPDB       |
+                 +----------+-----------+
+                            |
+                            v
+                 +----------------------+
+                 | Case notes & decision|
+                 | confidence · impact  |
+                 | escalation / closure |
+                 +----------------------+
+```
+
 ## Lab investigation method
 
 1. **Validate** the alert, data source, asset, identity, and time range.
@@ -122,7 +161,7 @@ A GitHub Actions workflow runs Python unit tests, bytecode compilation, and Sigm
 ## Contact
 
 **A. ChenkoV** · Odesa, Ukraine · Remote opportunities  
-Telegram: [@A_ChenkoV](https://t.me/A_ChenkoV) *(confirm handle before use)*  
+Telegram: [@A_ChenkoV](https://t.me/A_ChenkoV)  
 Timezone: **Europe/Kyiv** (UTC+2 in winter, UTC+3 in summer).
 
 ---
