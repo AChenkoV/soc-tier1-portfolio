@@ -1,0 +1,8 @@
+{"exercise":"LAB-SYNTHETIC","timestamp":"2026-01-14T09:10:00Z","event_id":4625,"host":"LAB-DC-01","target_user":"svc-backup","source_ip":"203.0.113.44","logon_type":10,"status":"0xC000006D"}
+{"exercise":"LAB-SYNTHETIC","timestamp":"2026-01-14T09:10:18Z","event_id":4625,"host":"LAB-DC-01","target_user":"maria.ivanova","source_ip":"203.0.113.44","logon_type":10,"status":"0xC000006D"}
+{"exercise":"LAB-SYNTHETIC","timestamp":"2026-01-14T09:10:41Z","event_id":4625,"host":"LAB-DC-01","target_user":"oleh.petrenko","source_ip":"203.0.113.44","logon_type":10,"status":"0xC000006A"}
+{"exercise":"LAB-SYNTHETIC","timestamp":"2026-01-14T09:11:05Z","event_id":4625,"host":"LAB-DC-01","target_user":"finance.shared","source_ip":"203.0.113.44","logon_type":10,"status":"0xC000006D"}
+{"exercise":"LAB-SYNTHETIC","timestamp":"2026-01-14T09:11:28Z","event_id":4625,"host":"LAB-DC-01","target_user":"maria.ivanova","source_ip":"203.0.113.44","logon_type":10,"status":"0xC000006D"}
+{"exercise":"LAB-SYNTHETIC","timestamp":"2026-01-14T09:12:05Z","event_id":4624,"host":"LAB-DC-01","target_user":"finance.shared","source_ip":"203.0.113.44","logon_type":10,"status":"0x0"}
+{"exercise":"LAB-SYNTHETIC","timestamp":"2026-01-14T10:00:00Z","event_id":4625,"host":"LAB-DC-01","target_user":"lab.user","source_ip":"198.51.100.27","logon_type":10,"status":"0xC000006A"}
+{"exercise":"LAB-SYNTHETIC","timestamp":"2026-01-14T10:00:12Z","event_id":4625,"host":"LAB-DC-01","target_user":"lab.user","source_ip":"198.51.100.27","logon_type":10,"status":"0xC000006A"}
