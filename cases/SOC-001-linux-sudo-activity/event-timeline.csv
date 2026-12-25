@@ -1,0 +1,5 @@
+timestamp_dashboard,host,agent_id,user,effective_user,command,outcome,rule_level,event_id,assessment
+2026-12-25 17:53:21,soc-pc,001,amosoc,root,"grep ^status /var/ossec/var/run/wazuh-agentd.state",success,low,4d2da272-8b46-4a6e-b225-d11cf3119dd4,Agent connection-state check
+2026-12-25 17:54:12,soc-pc,001,amosoc,root,"systemctl is-active wazuh-agent",success,low,441c6e54-4bc0-4f6d-a88b-58bed45da246,Agent service-state check
+2026-12-25 17:54:12,soc-pc,001,amosoc,root,"systemctl status wazuh-agent --no-pager",success,low,46f5a6b8-735e-4b4f-9219-b8462812ecfa,Agent service diagnostics
+2026-12-25 17:54:22,soc-pc,001,amosoc,root,"rm -f /root/wazuh-token",success,low,73020e71-a2e5-452e-a121-50fe072f491e,Temporary enrollment-token file cleanup
