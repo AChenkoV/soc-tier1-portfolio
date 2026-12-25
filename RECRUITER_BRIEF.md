@@ -7,18 +7,20 @@
 
 ## Candidate summary
 
-Entry-level SOC analyst candidate building practical blue-team skills through documented, reproducible learning exercises. The portfolio focuses on alert validation, Windows/Linux authentication telemetry, phishing triage, network investigation, IOC enrichment, detection logic, and incident documentation.
+Entry-level SOC analyst candidate building practical blue-team skills through documented, reproducible learning exercises. The portfolio includes synthetic investigation exercises and a separately identified, executed Wazuh lab case using Linux endpoint telemetry. Focus areas include alert validation, authentication telemetry, phishing triage, network investigation, IOC enrichment, detection logic, and incident documentation.
 
 The work emphasizes a repeatable analyst method: validate the alert, correlate independent evidence, assess confidence and impact, document a defensible disposition, and escalate according to procedure.
 
-**Integrity note:** case studies and included event records are synthetic training material. They are not production incidents or commercial SOC experience.
+**Integrity note:** most scenario-based case studies and bundled sample datasets are synthetic training material. [SOC-001](./cases/SOC-001-linux-sudo-activity/README.md) is a separate lab exercise based on genuine telemetry generated in the author's self-hosted Wazuh environment. None of these artifacts represent a customer incident, production SOC engagement, or commercial SOC experience.
 
 ## Selected evidence
 
 | Artifact | Demonstrated workflow |
 |---|---|
+| [SOC-001: Linux sudo activity](./cases/SOC-001-linux-sudo-activity/README.md) | Triage of four genuine Wazuh lab findings, event timeline, ATT&CK interpretation, benign disposition, and scope limits |
 | [Reproducible authentication triage case](./projects/auth-triage/README.md) | Offline Python analysis of synthetic Windows events, time-window signals, tests, timeline, and escalation rationale |
 | [Nine incident case studies](./incident-reports/) | Triage, evidence requirements, benign alternatives, confidence, and escalation |
+| [Executed Wazuh lab](./lab-deployment/wazuh/README.md) | Wazuh 5.0.0 single-node stack and enrolled Linux Mint lab endpoint; Windows/Sysmon extension documented separately |
 | [SOC lab architecture](./lab/architecture.md) | Endpoint telemetry and SIEM reference design |
 | [Sigma detections](./detection-rules/sigma/) | Windows process and authentication event logic; target-engine validation pending |
 | [Wazuh XML](./detection-rules/wazuh/local_rules.xml) | Rule structure; runtime validation pending |
