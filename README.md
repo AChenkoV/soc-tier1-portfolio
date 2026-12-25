@@ -129,7 +129,7 @@ $env:VT_API_KEY = "your_key"
 
 ## Deploy the Wazuh SOC lab
 
-The [Wazuh lab guide](./lab-deployment/wazuh/README.md) includes a bootstrap script for the official single-node stack and a Windows endpoint enrollment script with Sysmon telemetry. This is a reproducible deployment package; it is **not yet evidence that the environment has been executed on the author's machine**. Add genuine screenshots and validation notes only after running it.
+The [Wazuh lab guide](./lab-deployment/wazuh/README.md) documents the official single-node stack and both the verified Linux endpoint and the separate Windows/Sysmon extension. The Linux lab was executed with Wazuh 5.0.0; [SOC-001](./cases/SOC-001-linux-sudo-activity/README.md) records four genuine findings and their analyst disposition. The Windows/Sysmon workflow remains documented but unverified on the author's machine.
 
 ## Run local CyberChef
 
