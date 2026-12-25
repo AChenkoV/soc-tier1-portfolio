@@ -2,7 +2,8 @@
 """SOC Tier 1 IOC enrichment CLI.
 
 Enrichment is contextual evidence, not a definitive malware verdict.
-Use only with authorization: queries disclose indicators to third-party APIs.
+Only public indicators are sent to third-party providers; non-global IPs
+are classified locally and never queried.
 """
 from __future__ import annotations
 
@@ -38,7 +39,7 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def check_ip(ip_text: str, api_key: str) -> dict[str, Any]:
+def check_ip(ip_text: str, api_key: str = "") -> dict[str, Any]:
     try:
         address = ipaddress.ip_address(ip_text)
     except ValueError as exc:
@@ -53,6 +54,9 @@ def check_ip(ip_text: str, api_key: str) -> dict[str, Any]:
             "details": "Private, reserved, loopback, or otherwise non-global address; not queried.",
         }
 
+    if not api_key:
+        raise EnrichmentError("Set ABUSEIPDB_API_KEY for public IP lookups.")
+
     try:
         response = requests.get(
             ABUSEIPDB_URL,
@@ -61,13 +65,13 @@ def check_ip(ip_text: str, api_key: str) -> dict[str, Any]:
             timeout=TIMEOUT_SECONDS,
         )
         response.raise_for_status()
-        payload = response.json()
-        data = payload["data"]
+        data = response.json()["data"]
+        score = int(data["abuseConfidenceScore"])
     except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
         raise EnrichmentError(f"AbuseIPDB lookup failed: {exc}") from exc
 
-    score = int(data.get("abuseConfidenceScore", 0))
-    # Abuse confidence is a reputation signal; it is not proof of compromise.
+    if not 0 <= score <= 100:
+        raise EnrichmentError("AbuseIPDB returned an out-of-range confidence score.")
     if score >= 50:
         verdict = "ELEVATED_ABUSE_SIGNAL"
     elif score > 0:
@@ -92,6 +96,8 @@ def check_ip(ip_text: str, api_key: str) -> dict[str, Any]:
 def check_hash(file_hash: str, api_key: str) -> dict[str, Any]:
     if not SHA256_RE.fullmatch(file_hash):
         raise EnrichmentError("Expected a 64-character SHA-256 hash.")
+    if not api_key:
+        raise EnrichmentError("Set VT_API_KEY for file/hash lookups.")
 
     try:
         response = requests.get(
@@ -109,15 +115,13 @@ def check_hash(file_hash: str, api_key: str) -> dict[str, Any]:
                 "source": "VirusTotal",
             }
         response.raise_for_status()
-        payload = response.json()
-        stats = payload["data"]["attributes"]["last_analysis_stats"]
+        stats = response.json()["data"]["attributes"]["last_analysis_stats"]
     except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
         raise EnrichmentError(f"VirusTotal lookup failed: {exc}") from exc
 
     malicious = int(stats.get("malicious", 0))
     suspicious = int(stats.get("suspicious", 0))
     total = sum(int(value) for value in stats.values() if isinstance(value, (int, float)))
-
     if malicious > 0:
         verdict = "MALICIOUS_DETECTIONS_REPORTED"
     elif suspicious > 0:
@@ -136,7 +140,7 @@ def check_hash(file_hash: str, api_key: str) -> dict[str, Any]:
 
 
 def resolve_indicator(value: str) -> tuple[str, str]:
-    """Return (kind, normalized_value) for IP, SHA256, or a local file."""
+    """Return (kind, normalized_value) for IP, SHA-256, or a local file."""
     try:
         return "ip", str(ipaddress.ip_address(value))
     except ValueError:
@@ -150,34 +154,31 @@ def resolve_indicator(value: str) -> tuple[str, str]:
         return "hash", value.lower()
 
     raise EnrichmentError(
-        "Input must be a public IP address, a 64-character SHA-256, or an existing file."
+        "Input must be an IPv4/IPv6 address, a 64-character SHA-256, or an existing file."
     )
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Enrich a public IP, SHA-256 hash, or local file using threat-intelligence APIs."
+        description="Enrich an IP, SHA-256 hash, or local file using threat-intelligence APIs."
     )
     parser.add_argument("indicator", help="IPv4/IPv6, SHA-256, or path to a file")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     try:
         kind, normalized = resolve_indicator(args.indicator)
         if kind == "ip":
-            api_key = os.getenv("ABUSEIPDB_API_KEY")
-            if not api_key:
-                raise EnrichmentError("Set ABUSEIPDB_API_KEY in the environment.")
-            result = check_ip(normalized, api_key)
+            # Non-global addresses are handled locally and need no API key.
+            address = ipaddress.ip_address(normalized)
+            api_key = os.getenv("ABUSEIPDB_API_KEY", "")
+            result = check_ip(normalized, api_key if address.is_global else "")
         else:
-            api_key = os.getenv("VT_API_KEY")
-            if not api_key:
-                raise EnrichmentError("Set VT_API_KEY in the environment.")
-            result = check_hash(normalized, api_key)
+            result = check_hash(normalized, os.getenv("VT_API_KEY", ""))
 
         print("\n=== SOC IOC ENRICHMENT REPORT ===")
         for key, value in result.items():
             print(f"{key.upper():<12}: {value}")
-        print("\nNOTE: Enrichment is not a standalone incident verdict.")
+        print("\nNOTE: Enrichment is contextual evidence, not a standalone incident verdict.")
         return 0
     except EnrichmentError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
