@@ -1,0 +1,13 @@
+// Microsoft Sentinel / Azure Monitor example.
+// Confirm table and column names in your workspace before use.
+SecurityEvent
+| where EventID == 4625
+| where TimeGenerated > ago(24h)
+| summarize FailureCount=count(),
+            SourceIPs=make_set(IpAddress, 20),
+            Accounts=make_set(TargetUserName, 20)
+  by Computer, bin(TimeGenerated, 5m)
+| where FailureCount >= 5
+| order by FailureCount desc
+
+// A threshold match is an investigation lead, not a compromise verdict.
