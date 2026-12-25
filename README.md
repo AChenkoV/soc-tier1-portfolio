@@ -91,7 +91,7 @@ All IPs use documentation-only ranges (RFC 5737) and hostnames/users are fiction
 python -m pip install -r automation-scripts/requirements.txt
 python automation-scripts/soc_auto_triage.py 8.8.8.8
 python automation-scripts/soc_auto_triage.py <64-character-sha256>
-python automation-scripts/soc_auto_triage.py ./sample.bin
+python automation-scripts/soc_auto_triage.py ./sample.bin\npython automation-scripts/analyze_auth_events.py sample-data/windows-auth-events.jsonl --threshold 2
 ```
 
 External lookups disclose the submitted indicator to the provider. Do not submit private, customer, or otherwise restricted indicators unless policy permits it. A low score, no report, or zero detections is not a clean verdict.
