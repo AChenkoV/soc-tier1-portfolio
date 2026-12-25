@@ -1,0 +1,9 @@
+| tstats count as failures values(Authentication.user) as users values(Authentication.src) as sources
+  from datamodel=Authentication
+  where Authentication.action=failure
+  by _time span=5m Authentication.dest
+| where failures >= 5
+| rename Authentication.dest as destination
+| sort - failures
+
+| comment "Tune threshold, data model acceleration, field aliases, and exclusions for your environment."
