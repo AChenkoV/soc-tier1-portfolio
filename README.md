@@ -86,6 +86,7 @@ export VT_API_KEY="your_key"
 python automation-scripts/soc_auto_triage.py 8.8.8.8
 python automation-scripts/soc_auto_triage.py <64-character-sha256>
 python automation-scripts/soc_auto_triage.py ./sample.bin
+python automation-scripts/analyze_auth_events.py sample-data/windows-auth-events.jsonl --threshold 2
 ~~~
 
 PowerShell environment variables:
@@ -111,7 +112,7 @@ Open http://127.0.0.1:8080. The service is loopback-bound for local practice. St
 python -m pip install -r automation-scripts/requirements.txt pyyaml
 python -m unittest discover -s tests -v
 python -m py_compile automation-scripts/soc_auto_triage.py
-python -c "import yaml; yaml.safe_load(open('detection-rules/sigma/suspicious_encoded_powershell.yml', encoding='utf-8'))"
+python -c "import yaml; yaml.safe_load(open('detection-rules/sigma/windows_suspicious_powershell.yml', encoding='utf-8'))"
 ~~~
 
 GitHub Actions runs unit tests, Python compilation, and YAML parsing. These checks do not prove external APIs, Docker runtime, Wazuh, Splunk, or Sentinel have been deployed or tested.
