@@ -57,7 +57,8 @@ The bundled IPs are reserved documentation ranges, not real indicators. Validate
 | Recruiter / hiring manager | [Recruiter Brief](./RECRUITER_BRIEF.md) |
 | SOC team lead | [Investigation template](./docs/investigation-template.md) · [MITRE coverage](./docs/mitre-coverage.md) |
 | Technical reviewer | [Lab architecture](./lab/architecture.md) · [Detection rules](./detection-rules/) |
-| Learner | [Lab setup guide](./lab/setup-guide.md) · [Skills matrix](./docs/skills-matrix.md) |
+| Learner | [Lab setup guide](./lab/setup-guide.md) · [Skills matrix](./docs/skills-matrix.md) · [90-day SOC challenge](./docs/90-DAY-SOC-CHALLENGE.md) |
+| Candidate preparing for interviews | [Technical interview lab](./docs/TECHNICAL-INTERVIEW-LAB.md) · [SOC ticket template](./docs/SOC-TICKET-TEMPLATE.md) |
 
 ## Portfolio map
 
