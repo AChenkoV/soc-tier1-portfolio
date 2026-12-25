@@ -27,5 +27,27 @@ jobs:
         run: python -m py_compile automation-scripts/soc_auto_triage.py
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
-      - name: Validate Sigma YAML syntax
-        run: python -c "import yaml; yaml.safe_load(open('detection-rules/sigma_encoded_powershell.yml', encoding='utf-8'))"
+      - name: Validate YAML, JSON Lines and XML
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import yaml
+
+          for path in Path("detection-rules").rglob("*.yml"):
+              with path.open(encoding="utf-8") as handle:
+                  yaml.safe_load(handle)
+              print(f"YAML OK: {path}")
+
+          for path in Path("sample-data").glob("*.jsonl"):
+              with path.open(encoding="utf-8") as handle:
+                  for line_number, line in enumerate(handle, 1):
+                      if line.strip():
+                          json.loads(line)
+              print(f"JSONL OK: {path}")
+
+          for path in Path("detection-rules").rglob("*.xml"):
+              ET.parse(path)
+              print(f"XML OK: {path}")
+          PY
