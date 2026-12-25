@@ -38,12 +38,12 @@ This repository demonstrates a structured Tier 1 workflow: validate an alert, id
 
 | Domain | Artifacts | What they demonstrate |
 |---|---|---|
-| Investigations | [01 RDP](./incident-reports/01-rdp-bruteforce-sysmon.md), [02 phishing](./incident-reports/02-phishing-vba-dropper.md), [03 possible C2](./incident-reports/03-c2-beaconing-wireshark.md), [04 benign PowerShell](./incident-reports/04-false-positive-admin-script.md), [05 account compromise](./incident-reports/05-account-compromise.md), [06 PowerShell](./incident-reports/06-powershell-investigation.md), [07 DNS](./incident-reports/07-dns-anomaly.md), [08 SIEM](./incident-reports/08-siem-alert-triage.md), [09 malware](./incident-reports/09-malware-triage.md) | Evidence, timeline, verdict, confidence, escalation |
+| Investigations | [01 RDP](./incident-reports/01-rdp-bruteforce-sysmon.md), [02 phishing](./incident-reports/02-phishing-vba-dropper.md), [03 possible C2](./incident-reports/03-c2-beaconing-wireshark.md), [04 benign PowerShell](./incident-reports/04-false-positive-admin-script.md), [05 account compromise](./incident-reports/05-account-compromise-investigation.md), [06 PowerShell](./incident-reports/06-suspicious-powershell.md), [07 DNS](./incident-reports/07-dns-anomaly.md), [08 SIEM](./incident-reports/08-siem-alert-triage.md), [09 malware](./incident-reports/09-malware-alert-triage.md) | Evidence, timeline, verdict, confidence, escalation |
 | Detection | [Sigma](./detection-rules/sigma/), [Wazuh](./detection-rules/wazuh/), [Splunk SPL](./detection-rules/splunk/), [Sentinel KQL](./detection-rules/kql/) | Starter logic requiring platform validation |
-| Response | [Ransomware](./playbooks/ransomware.md), [Phishing](./playbooks/phishing.md), [Brute force](./playbooks/brute-force.md), [PowerShell](./playbooks/suspicious-powershell.md) | Tier 1 decision points and escalation boundaries |
+| Response | [Ransomware](./playbooks/SOP-01-ransomware-triage.md), [Phishing](./playbooks/phishing-triage.md), [Brute force](./playbooks/brute-force-triage.md), [PowerShell](./playbooks/suspicious-powershell.md) | Tier 1 decision points and escalation boundaries |
 | Lab | [Architecture](./lab/architecture.md), [Setup guide](./lab/setup-guide.md), [CyberChef Compose](./lab-deployment/docker-compose.yml) | Safe lab design and local analysis utility |
 | Automation | [IOC enrichment CLI](./automation-scripts/soc_auto_triage.py), [tests](./tests/) | Python, REST APIs, validation, mocked tests |
-| Sample data | [Windows](./sample-data/windows-events/), [Linux](./sample-data/linux-auth/), [Network](./sample-data/network/) | Synthetic data for practice |
+| Sample data | [Windows](./sample-data/windows-auth-events.jsonl), [Linux](./sample-data/linux-auth-events.jsonl), [Network](./sample-data/README.md) | Synthetic data for practice |
 | Analyst docs | [Skills matrix](./docs/skills-matrix.md), [MITRE map](./docs/mitre-coverage.md), [Case template](./docs/investigation-template.md) | Transparent scope and consistent notes |
 
 ## Analyst workflow
