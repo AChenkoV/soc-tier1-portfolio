@@ -1,163 +1,125 @@
 # 🛡️ SOC Tier 1 Analyst Portfolio | A. ChenkoV
 
 <p align="center">
-  <strong>Blue Team · Alert Triage · Windows Telemetry · Network Analysis · Detection · Python Automation</strong><br/>
-  <sub>Portfolio of reproducible, simulated SOC investigations and practical analyst tooling</sub>
+  <strong>Blue Team · Alert Triage · Windows & Linux Telemetry · Network Analysis · Detection · Python</strong><br/>
+  <sub>Reproducible learning portfolio with synthetic case studies, analyst playbooks, detection examples and automation</sub>
 </p>
 
 <p align="center">
   <a href="https://github.com/AChenkoV/soc-tier1-portfolio/actions/workflows/validate.yml"><img alt="CI" src="https://github.com/AChenkoV/soc-tier1-portfolio/actions/workflows/validate.yml/badge.svg"></a>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Detection" src="https://img.shields.io/badge/Detection-Sigma-6f42c1">
-  <img alt="Focus" src="https://img.shields.io/badge/Focus-Blue%20Team-0a7f5a">
-  <img alt="Portfolio" src="https://img.shields.io/badge/Work-Simulated%20Labs-orange">
+  <img alt="Detection" src="https://img.shields.io/badge/Detection-Sigma%20%7C%20Wazuh-6f42c1">
+  <img alt="Focus" src="https://img.shields.io/badge/Focus-SOC%20Tier%201-0a7f5a">
+  <img alt="Scenarios" src="https://img.shields.io/badge/Case%20Studies-9-orange">
 </p>
 
 **A. ChenkoV** · Odesa, Ukraine · Open to remote Junior SOC / SOC Tier 1 opportunities
 
 > **Recruiters:** start with the [Recruiter Brief](./RECRUITER_BRIEF.md).  
-> **Contact:** Telegram [@A_ChenkoV](https://t.me/A_ChenkoV)
+> **Contact:** [Telegram @A_ChenkoV](https://t.me/A_ChenkoV)
 
 ---
 
-## At a glance
+## Portfolio at a glance
 
-This repository demonstrates a structured Tier 1 workflow: validate an alert, correlate endpoint and network evidence, enrich indicators, assess confidence, document a defensible disposition, and escalate when required.
+This repository demonstrates a structured Tier 1 workflow: validate an alert, correlate endpoint and network evidence, enrich indicators where authorized, assess confidence and impact, document a defensible disposition, and escalate when required.
 
-**Important scope note:** all incident scenarios and example telemetry in this repository are synthetic training exercises. They are not production incidents, customer work, or claims of commercial SOC experience.
+> **Scope and integrity statement:** every incident scenario and event record in this repository is synthetic training material unless explicitly identified otherwise. These artifacts are not production incidents, customer engagements, or claims of commercial SOC experience. A query or rule example is not represented as deployed until runtime evidence is added.
 
-## Portfolio contents
+## Start here
 
-| Area | Artifact | What it demonstrates |
+| Track | Artifact | What it demonstrates |
 |---|---|---|
-| Incident analysis | [RDP authentication investigation](./incident-reports/01-rdp-bruteforce-sysmon.md) | Windows logon events, source/account correlation, escalation criteria |
-| Email security | [Phishing and VBA triage](./incident-reports/02-phishing-vba-dropper.md) | Header review, safe attachment handling, execution validation |
-| Network security | [Possible C2 beaconing](./incident-reports/03-c2-beaconing-wireshark.md) | PCAP workflow, periodicity analysis, endpoint correlation |
-| Alert validation | [Encoded PowerShell false positive](./incident-reports/04-false-positive-admin-script.md) | Parent/child process validation, change context, safe tuning |
-| Incident response | [Ransomware Tier 1 SOP](./playbooks/SOP-01-ransomware-triage.md) | Evidence preservation, authorization boundaries, escalation |
-| Detection engineering | [Sigma encoded PowerShell rule](./detection-rules/sigma_encoded_powershell.yml) | Windows process-creation detection and tuning notes |
-| Automation | [IOC enrichment CLI](./automation-scripts/soc_auto_triage.py) | Python, REST APIs, validation, timeouts, explicit uncertainty |
-| Lab environment | [CyberChef Compose service](./lab-deployment/docker-compose.yml) | Local-only container deployment |
-| Evidence guidance | [Screenshot evidence folder](./screenshots/) | Checklist for adding genuine, privacy-safe lab screenshots |
+| Candidate overview | [Recruiter Brief](./RECRUITER_BRIEF.md) | Role focus, evidence links and honest skills scope |
+| Lab design | [Architecture](./lab/architecture.md) · [Setup guide](./lab/setup-guide.md) | Endpoints, telemetry flow, safety boundaries and validation gates |
+| Alert triage | [Investigation template](./docs/investigation-template.md) | Consistent case documentation |
+| Skills | [Skills matrix](./docs/skills-matrix.md) | Demonstrated artifacts vs. learning / pending validation |
+| ATT&CK | [Coverage map](./docs/mitre-coverage.md) | Evidence-based technique mapping |
 
-## Skills and workflow
+## Incident investigations
 
-- **Alert triage:** validate source, host, user, timestamps, asset criticality, and telemetry quality.
-- **Windows telemetry:** interpret Security Event IDs 4624/4625 and correlate Sysmon process events.
-- **Phishing:** inspect message headers, authentication results, URLs, attachment metadata, and endpoint execution evidence.
-- **Network analysis:** review DNS, HTTP/TLS metadata, connection patterns, and PCAP context.
-- **Threat intelligence:** enrich public IPs and SHA-256 hashes with VirusTotal and AbuseIPDB.
-- **Detection:** author and tune Sigma rules; map ATT&CK techniques only when evidence supports the mapping.
-- **Case documentation:** record evidence, confidence, impact, disposition, actions, and escalation rationale.
+All nine case studies are simulated and intentionally include uncertainty, benign explanations, and escalation criteria.
 
-## Quick start
+| # | Case | Focus |
+|---|---|---|
+| 01 | [RDP brute force investigation](./incident-reports/01-rdp-bruteforce-sysmon.md) | Windows 4625/4624, source/account correlation |
+| 02 | [Phishing and VBA triage](./incident-reports/02-phishing-vba-dropper.md) | Email headers, safe attachment analysis |
+| 03 | [Possible C2 beaconing](./incident-reports/03-c2-beaconing-wireshark.md) | PCAP, DNS, periodicity, endpoint correlation |
+| 04 | [Encoded PowerShell false positive](./incident-reports/04-false-positive-admin-script.md) | Business context and narrow tuning |
+| 05 | [Suspected account compromise](./incident-reports/05-account-compromise-investigation.md) | Failed-to-successful logon correlation |
+| 06 | [Suspicious PowerShell](./incident-reports/06-suspicious-powershell.md) | Process lineage, script-block evidence |
+| 07 | [DNS anomaly](./incident-reports/07-dns-anomaly.md) | NXDOMAIN, query patterns, DNS tunneling hypotheses |
+| 08 | [SIEM alert validation](./incident-reports/08-siem-alert-triage.md) | Alert quality, dispositions, false-positive checks |
+| 09 | [Malware alert triage](./incident-reports/09-malware-alert-triage.md) | Hash context, execution evidence, escalation |
 
-### 1. Run the IOC enrichment utility
+## Detection engineering
 
-Requires Python 3.10+ and API keys for the relevant provider.
+| Platform / format | Artifact | Validation status |
+|---|---|---|
+| Sigma | [Encoded PowerShell](./detection-rules/sigma_encoded_powershell.yml) | YAML syntax checked in CI; backend test pending |
+| Sigma | [Windows failed logons](./detection-rules/sigma/windows_failed_logons_burst.yml) | Single-event match; threshold correlation must be configured in SIEM |
+| Sigma | [Suspicious PowerShell](./detection-rules/sigma/windows_suspicious_powershell.yml) | YAML syntax checked; backend test pending |
+| Wazuh | [Local XML rule example](./detection-rules/wazuh/local_rules.xml) | XML well-formedness checked; Wazuh runtime test pending |
+| Splunk | [Failed logon SPL](./detection-rules/splunk/failed_logons.spl) | Query example; requires Authentication data model |
+| Microsoft Sentinel | [Failed logon KQL](./detection-rules/kql/failed_logons.kql) | Query example; workspace schema validation pending |
 
-```bash
-cd automation-scripts
-python -m venv .venv
-source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+Rules are starting points, not drop-in production content. Validate product versions, field mappings, event collection, thresholds, and false-positive behavior in the target environment.
 
-export ABUSEIPDB_API_KEY="your_abuseipdb_key"
-export VT_API_KEY="your_virustotal_key"
-# Windows PowerShell:
-# $env:ABUSEIPDB_API_KEY = "..."
-# $env:VT_API_KEY = "..."
+## Playbooks
 
-python soc_auto_triage.py 8.8.8.8
-python soc_auto_triage.py <64-character-sha256>
-python soc_auto_triage.py ./sample.bin
-```
+- [Ransomware Tier 1 triage](./playbooks/SOP-01-ransomware-triage.md)
+- [Phishing triage](./playbooks/phishing-triage.md)
+- [Brute force / password spraying](./playbooks/brute-force-triage.md)
+- [Suspicious PowerShell](./playbooks/suspicious-powershell.md)
 
-The utility accepts an IPv4/IPv6 address, a SHA-256 digest, or a local file (hashed locally). Private/reserved IPs are not sent to AbuseIPDB.
+Playbooks define analyst checks and escalation boundaries. They do not authorize disruptive actions outside the organization's authority matrix.
 
-### 2. Start the local CyberChef service
+## Sample data
 
-Requires Docker Compose:
+Synthetic JSON Lines are available for repeatable parsing and query exercises:
 
-```bash
-cd lab-deployment
-docker compose up -d
-```
+- [Windows authentication and process events](./sample-data/windows-auth-events.jsonl)
+- [Linux authentication events](./sample-data/linux-auth-events.jsonl)
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The service is bound to loopback and is intended for local lab use. Stop it with `docker compose down`.
+All IPs use documentation-only ranges (RFC 5737) and hostnames/users are fictional. These records are not packet captures or actual endpoint exports.
 
-### 3. Run automated checks locally
+## Python automation
+
+[IOC enrichment CLI](./automation-scripts/soc_auto_triage.py) supports public IPv4/IPv6 lookup through AbuseIPDB and SHA-256/file hashing with VirusTotal enrichment. It uses environment-based API keys, input validation, timeouts, and explicit unknown/no-report states.
 
 ```bash
 python -m pip install -r automation-scripts/requirements.txt
-python -m pip install pyyaml
-python -m unittest discover -s tests -v
-python -m py_compile automation-scripts/soc_auto_triage.py
+python automation-scripts/soc_auto_triage.py 8.8.8.8
+python automation-scripts/soc_auto_triage.py <64-character-sha256>
+python automation-scripts/soc_auto_triage.py ./sample.bin
 ```
 
-## Investigation workflow
+External lookups disclose the submitted indicator to the provider. Do not submit private, customer, or otherwise restricted indicators unless policy permits it. A low score, no report, or zero detections is not a clean verdict.
 
-The diagram below is a **conceptual analyst workflow**, not a claim that every source or platform is currently deployed in this repository.
+## Lab environment
 
-```text
- Windows endpoint telemetry       Linux authentication logs
- (Security / Sysmon events)        (auth.log / journal)
-              \                         /
-               \                       /
-                v                     v
-             +---------------------------+
-             |      Alert validation     |
-             |  source · host · identity |
-             +-------------+-------------+
-                           |
-              +------------+------------+
-              |                         |
-              v                         v
-    +---------------------+   +----------------------+
-    | Endpoint / log      |   | Network / PCAP review|
-    | event correlation   |   | DNS · HTTP · TLS     |
-    +----------+----------+   +-----------+----------+
-               |                          |
-               +------------+-------------+
-                            |
-                            v
-                 +----------------------+
-                 | Threat-intel context |
-                 | VT / AbuseIPDB       |
-                 +----------+-----------+
-                            |
-                            v
-                 +----------------------+
-                 | Case notes & decision|
-                 | confidence · impact  |
-                 | escalation / closure |
-                 +----------------------+
-```
+The repository includes a local-only [CyberChef Docker Compose service](./lab-deployment/docker-compose.yml). A broader Wazuh/Windows/Linux topology is documented in [lab architecture](./lab/architecture.md) and [setup guide](./lab/setup-guide.md); full deployment and endpoint ingestion are **not claimed as completed** until evidence is committed.
 
-## Lab investigation method
+## Quality checks
 
-1. **Validate** the alert, data source, asset, identity, and time range.
-2. **Scope** related hosts, accounts, processes, files, and network activity.
-3. **Correlate** independent telemetry and build a UTC timeline.
-4. **Enrich** indicators using approved sources; record lookup time and limitations.
-5. **Assess** true positive, false positive, benign positive, or inconclusive with explicit confidence.
-6. **Document and escalate** evidence, business impact, recommended action, and authorization owner.
+GitHub Actions validates Python compilation, unit tests, YAML/JSON/XML syntax. A green workflow means those automated checks passed; it does not prove live API behavior, Docker runtime, Sigma backend compatibility, Wazuh ingestion, or SIEM detection effectiveness.
 
-## Safety, privacy, and limitations
+- [Workflow runs](https://github.com/AChenkoV/soc-tier1-portfolio/actions)
+- [Screenshot evidence policy](./screenshots/README.md)
 
-- Reputation scores and vendor detections are enrichment signals, not proof of compromise or safety.
-- A zero detection count or missing report must never be treated as a clean verdict.
-- External lookups disclose the queried IP/hash to third-party services. Do not submit confidential, personal, customer, or restricted indicators unless policy permits it.
+## Skills and tools
+
+See the [skills matrix](./docs/skills-matrix.md) for the distinction between artifacts in this repository and platforms still requiring hands-on validation. Tool names are not presented as commercial experience.
+
+## Safety, privacy and limitations
+
+- Run exercises only on systems you own or are explicitly authorized to test.
+- Keep lab management interfaces private and use isolated virtual networks.
 - Never commit API keys, credentials, real customer data, or unredacted incident evidence.
-- Do not execute suspicious files on a production endpoint. Use an isolated, authorized lab.
-- The Sigma rule is marked **experimental** and requires validation against the target SIEM/EDR field mappings and telemetry.
-- Docker Compose provides one local analysis utility; it is not a complete enterprise SOC stack.
-- Example hostnames, users, timestamps, case IDs, and IPs in the reports are fictional or documentation-only.
-
-## Repository quality
-
-A GitHub Actions workflow runs Python unit tests, bytecode compilation, and Sigma YAML parsing on pushes and pull requests. Passing CI validates these checks only; it does not replace live API, Docker runtime, or SIEM-specific testing.
+- Do not execute suspicious files on production endpoints.
+- Threat-intelligence results are contextual signals, not proof of compromise or safety.
+- Preserve timestamps, query windows, source provenance, and known telemetry gaps.
+- See [SECURITY.md](./SECURITY.md) and [MITRE coverage](./docs/mitre-coverage.md).
 
 ## Contact
 
@@ -167,4 +129,4 @@ Timezone: **Europe/Kyiv** (UTC+2 in winter, UTC+3 in summer).
 
 ---
 
-<sub>Built as a learning portfolio. Accuracy, evidence quality, safe handling, and honest representation take priority over claiming tools or experience not demonstrated here.</sub>
+<sub>Built as a learning portfolio. Evidence quality, safe handling, reproducibility, and honest representation take priority over claiming unverified tools or experience.</sub>
