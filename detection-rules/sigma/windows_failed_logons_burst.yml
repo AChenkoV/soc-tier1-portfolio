@@ -1,0 +1,30 @@
+title: Windows Multiple Failed Logons from a Single Source
+id: 4e3c2b1a-8d7f-4a6b-9c5e-1f2a3b4c5d6e
+status: experimental
+description: Detects repeated Windows failed logons. Correlation/count support depends on the backend; validate field mappings and aggregation window.
+references:
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4625
+author: A. ChenkoV
+date: 2026/12/25
+tags:
+  - attack.credential_access
+  - attack.t1110
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+falsepositives:
+  - Mistyped passwords
+  - Stale service credentials
+  - Approved vulnerability scanners
+level: low
+fields:
+  - TargetUserName
+  - IpAddress
+  - LogonType
+  - Status
+  - SubStatus
+# Note: This Sigma rule matches an individual 4625 event. Configure threshold/correlation in the target SIEM.
