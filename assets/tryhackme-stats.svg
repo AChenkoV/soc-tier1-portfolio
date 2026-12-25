@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="398" viewBox="0 0 570 398" role="img" aria-labelledby="title desc">
+<title id="title">TryHackMe profile statistics</title><desc id="desc">GURU rank, Level 12, 50,361 points, 169 rooms and 15 badges.</desc>
+<rect width="570" height="398" rx="18" fill="#182235"/><rect x="10" y="10" width="550" height="378" rx="12" fill="#1d293e" stroke="#34425b" stroke-width="2"/>
+<text x="40" y="66" fill="#f4f6fb" font-family="Arial,sans-serif" font-size="27" font-weight="700">Your Stats</text>
+<rect x="358" y="34" width="165" height="48" rx="7" fill="none" stroke="#53627a"/><text x="440" y="65" fill="#f4f6fb" text-anchor="middle" font-family="Arial,sans-serif" font-size="19">Go to profile</text>
+<circle cx="102" cy="166" r="52" fill="#35455d" stroke="#8493a8" stroke-width="4"/><circle cx="102" cy="148" r="17" fill="#d0a98b"/><path d="M65 207 Q72 166 102 166 Q132 166 139 207" fill="#29364b"/><path d="M81 142 Q83 111 108 116 Q129 120 125 148 Q111 132 94 138Z" fill="#20232b"/>
+<text x="172" y="150" fill="#f4f6fb" font-family="Arial,sans-serif" font-size="26">skitalec <tspan fill="#b6c2d3">[GURU]</tspan></text>
+<text x="172" y="190" fill="#d9e0eb" font-family="Arial,sans-serif" font-size="21">Level 12</text><rect x="266" y="171" width="49" height="17" rx="8" fill="#8ed34d"/><text x="290" y="184" text-anchor="middle" fill="#142313" font-family="Arial,sans-serif" font-size="12" font-weight="700">XP</text><text x="490" y="190" fill="#f4f6fb" font-family="Arial,sans-serif" font-size="22" font-weight="700">[0xC]</text>
+<g fill="none" stroke="#aebbd0" stroke-width="3"><circle cx="76" cy="269" r="12"/><path d="M76 260v9l7 4"/><path d="M180 255l5 9 10 2-7 7 2 10-10-5-9 5 2-10-7-7 10-2z"/><circle cx="289" cy="269" r="13"/><path d="M289 248v6m0 30v6m-21-21h6m30 0h6m-36-15 5 5m20 20 5 5m0-30-5 5m-20 20-5 5"/><path d="M389 256h18v27h-18z" fill="#83a9ef" stroke="#83a9ef"/><circle cx="493" cy="269" r="13"/><path d="M486 282l-3 13 10-6 10 6-3-13"/></g>
+<g fill="#f3f5fa" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle"><text x="76" y="327">14</text><text x="185" y="327">50361</text><text x="289" y="327">17681</text><text x="398" y="327">169</text><text x="493" y="327">15</text></g>
+</svg>
