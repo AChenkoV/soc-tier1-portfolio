@@ -1,0 +1,29 @@
+title: Suspicious PowerShell Encoded Command Execution
+id: 2f3c9b18-6d1b-4c72-8f4b-7e8f0d9a1c52
+status: experimental
+description: Detects PowerShell command lines that include common encoded-command switches. Requires tuning and validation against the target Windows telemetry pipeline.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: A. ChenkoV
+date: 2026/12/25
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_encoded_switch:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -encodedcommand '
+      - ' -e '
+  condition: all of selection_*
+falsepositives:
+  - Approved endpoint-management scripts
+  - Software deployment and administration tooling
+level: medium

@@ -56,8 +56,8 @@ For each alert, the intended analyst workflow is:
 
 ```text
 Windows endpoint + Sysmon       Linux endpoint + auth logs
-            \\                         /
-             \\                       /
+            \                         /
+             \                       /
               --> SIEM / log analysis
                        |
                 Alert validation
@@ -81,7 +81,7 @@ The Compose file provides an optional local CyberChef service for safe, offline 
 ```bash
 cd automation-scripts
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\\Scripts\\activate
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 export ABUSEIPDB_API_KEY="your_key" # PowerShell: $env:ABUSEIPDB_API_KEY="..."
