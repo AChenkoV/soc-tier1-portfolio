@@ -1,6 +1,6 @@
 # Reproducible Wazuh SOC lab
 
-This deploys the official Wazuh single-node stack (Manager, Indexer, Dashboard) and enrolls a Windows endpoint collecting Windows Security and Sysmon Operational events.
+This deploys the official Wazuh single-node stack (Manager, Indexer, Dashboard). The author's executed lab currently uses a Linux Mint 27 endpoint with a Wazuh 5.0.0 agent. The Windows/Sysmon enrollment workflow below is a separate documented extension and has not been validated on the author's machine.
 
 ## Requirements
 Official minimum: 4 CPU cores, 8 GB RAM, 50 GB free disk. Install Docker Engine/Compose, Git, curl and OpenSSL. On Linux set vm.max_map_count to at least 262144. Use an isolated private lab network; never expose dashboard or agent ports to the public Internet.
@@ -19,6 +19,19 @@ cd lab-deployment/wazuh/runtime/wazuh-docker/single-node
 docker compose ps
 ~~~
 Dashboard: https://DOCKER_HOST_IP ; username admin. Retrieve the password locally from config/credentials/indexer.env. Never commit runtime/, passwords, certificates or tokens.
+
+## Verified Linux endpoint (author's lab)
+
+The following configuration was executed in the author's Linux Mint 27 (Ubuntu 26.04-based) lab:
+
+- Wazuh Manager, Indexer, and Dashboard 5.0.0 running as a Docker Compose single-node deployment.
+- Linux endpoint hostname: `soc-pc`; agent ID: `001`; agent version: `5.0.0`.
+- Dashboard showed the endpoint as Active, and the local agent state reported `status='connected'`.
+- Four successful sudo events were reviewed and documented in [SOC-001](../../cases/SOC-001-linux-sudo-activity/README.md).
+
+Linux Mint is not listed as a distinct distribution in the Wazuh platform support matrix. This lab uses the Ubuntu 26.04 base and the package installed successfully, but that should not be represented as a separate vendor certification of Linux Mint support. The case documents only the observed lab behavior.
+
+Never commit the generated runtime directory, credentials, certificates, enrollment tokens, or local configuration containing secrets.
 
 ## Enroll Windows endpoint
 Create a short-lived one-use enrollment token on the Docker host:
