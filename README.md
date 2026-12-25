@@ -61,7 +61,7 @@ This repository demonstrates a structured Tier 1 workflow: validate an alert, id
 
 ## Analyst workflow
 
-~~~text
+```text
 ALERT
   |
   v
@@ -84,7 +84,7 @@ Document TP / FP / Benign Positive / Inconclusive
   |
   v
 Escalate or close under the approved playbook
-~~~
+```
 
 ## Run the Python IOC enrichment tool
 
