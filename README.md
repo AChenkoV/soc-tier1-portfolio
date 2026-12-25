@@ -36,6 +36,10 @@ These figures document platform learning progress; they are not a professional c
 
 This repository demonstrates a structured Tier 1 workflow: validate an alert, identify affected assets and identities, correlate independent telemetry, assess confidence and impact, document a defensible disposition, and escalate under an approved playbook.
 
+## Live lab investigation: Linux sudo activity
+
+The [SOC-001 case study](./cases/SOC-001-linux-sudo-activity/README.md) documents four real Wazuh findings from the self-hosted Linux lab, including event fields, a timestamped CSV timeline, ATT&CK interpretation, analyst disposition, and scope limitations. The reviewed activity was classified as benign authorized administration; the case explicitly avoids treating a generic sudo rule mapping as proof of compromise.
+
 ## Reproducible technical case: authentication triage
 
 Start with the [RDP authentication case study](./projects/auth-triage/README.md). It pairs eight synthetic Windows events with an offline Python analyzer, configurable time windows, unit tests, an analyst timeline, and explicit limitations. The exercise identifies a possible multi-account failure burst and a later same-source success; it does **not** declare a compromise.
