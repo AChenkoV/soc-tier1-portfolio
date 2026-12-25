@@ -1,0 +1,8 @@
+runtime/
+*.env
+*.pem
+*.key
+*.crt
+wazuh-ca/
+wazuh-certificates/
+config/credentials/
