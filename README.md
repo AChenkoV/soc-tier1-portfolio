@@ -19,6 +19,19 @@
 
 ---
 
+## TryHackMe learning progress
+
+<p align="center">
+<a href="https://tryhackme.com/p/skitalec">
+<img src="./assets/tryhackme-stats.webp" alt="TryHackMe profile statistics: GURU rank, Level 12, 50,361 points, 169 rooms completed and 15 badges" width="285">
+</a>
+</p>
+
+**Profile:** [TryHackMe — skitalec](https://tryhackme.com/p/skitalec) · **Rank:** GURU · **Level:** 12  
+**Snapshot shown:** 50,361 points · 169 rooms · 15 badges.
+
+These figures document platform learning progress; they are not a professional certification, employment record, or substitute for the investigation artifacts below. Statistics may change as the profile is updated.
+
 ## Portfolio mission
 
 This repository demonstrates a structured Tier 1 workflow: validate an alert, identify affected assets and identities, correlate independent telemetry, assess confidence and impact, document a defensible disposition, and escalate under an approved playbook.
