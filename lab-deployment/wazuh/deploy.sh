@@ -29,6 +29,7 @@ nodes:
       dns: "wazuh.dashboard"
 YAML
 fi
+if [[ ! -f wazuh-certs-tool.sh ]]; then curl -fsS -o wazuh-certs-tool.sh https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-certs-tool-5.0.0.sh; fi
 if [[ ! -d wazuh-certificates && ! -d config/wazuh_manager/certs ]]; then bash ../tools/utils/deployment/certificates-conf.sh --cert --copy --priv --agent-san "$MANAGER_IP" --api-san "$MANAGER_IP"; fi
 if [[ ! -f config/credentials/indexer.env || ! -f config/credentials/manager.env || ! -f config/credentials/dashboard.env ]]; then bash ../tools/utils/deployment/credentials-conf.sh; fi
 chmod 600 config/credentials/*.env 2>/dev/null || true
