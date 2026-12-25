@@ -36,6 +36,18 @@ These figures document platform learning progress; they are not a professional c
 
 This repository demonstrates a structured Tier 1 workflow: validate an alert, identify affected assets and identities, correlate independent telemetry, assess confidence and impact, document a defensible disposition, and escalate under an approved playbook.
 
+## Reproducible technical case: authentication triage
+
+Start with the [RDP authentication case study](./projects/auth-triage/README.md). It pairs eight synthetic Windows events with an offline Python analyzer, configurable time windows, unit tests, an analyst timeline, and explicit limitations. The exercise identifies a possible multi-account failure burst and a later same-source success; it does **not** declare a compromise.
+
+```bash
+python automation-scripts/analyze_auth_events.py sample-data/auth-triage-case.jsonl \\
+  --min-failures 3 --window-minutes 5 --min-distinct-users 3
+python -m unittest discover -s tests -v
+```
+
+The bundled IPs are reserved documentation ranges, not real indicators. Validate source ownership, account context, VPN/NAT, and endpoint/identity telemetry before making a real disposition.
+
 > **Integrity statement:** Incident narratives and bundled sample events are synthetic training material. They are not customer data, production incidents, or claims of commercial SOC employment. Platform-specific queries are starter examples and require validation in the target environment.
 
 ## Start here
@@ -55,9 +67,9 @@ This repository demonstrates a structured Tier 1 workflow: validate an alert, id
 | Detection | [Sigma](./detection-rules/sigma/), [Wazuh](./detection-rules/wazuh/), [Splunk SPL](./detection-rules/splunk/), [Sentinel KQL](./detection-rules/kql/) | Starter logic requiring platform validation |
 | Response | [Ransomware](./playbooks/SOP-01-ransomware-triage.md), [Phishing](./playbooks/phishing-triage.md), [Brute force](./playbooks/brute-force-triage.md), [PowerShell](./playbooks/suspicious-powershell.md) | Tier 1 decision points and escalation boundaries |
 | Lab | [Architecture](./lab/architecture.md), [Setup guide](./lab/setup-guide.md), [CyberChef Compose](./lab-deployment/docker-compose.yml) | Safe lab design and local analysis utility |
-| Automation | [IOC enrichment CLI](./automation-scripts/soc_auto_triage.py), [tests](./tests/) | Python, REST APIs, validation, mocked tests |
+| Automation | [IOC enrichment CLI](./automation-scripts/soc_auto_triage.py), [authentication analyzer](./automation-scripts/analyze_auth_events.py), [tool guide](./automation-scripts/README.md), [tests](./tests/) | Python, offline event analysis, REST APIs, validation, mocked tests |
 | Sample data | [Windows](./sample-data/windows-auth-events.jsonl), [Linux](./sample-data/linux-auth-events.jsonl), [Network](./sample-data/README.md) | Synthetic data for practice |
-| Analyst docs | [Skills matrix](./docs/skills-matrix.md), [MITRE map](./docs/mitre-coverage.md), [Case template](./docs/investigation-template.md) | Transparent scope and consistent notes |
+| Analyst docs | [Skills matrix](./docs/skills-matrix.md), [MITRE map](./docs/mitre-coverage.md), [Case template](./docs/investigation-template.md), [CV template](./docs/CV-TEMPLATE.md), [interview prep](./docs/INTERVIEW-PREP.md), [2027 roadmap](./docs/CAREER-PREP-2027.md) | Transparent scope, consistent notes, career preparation |
 
 ## Analyst workflow
 
@@ -99,7 +111,7 @@ export VT_API_KEY="your_key"
 python automation-scripts/soc_auto_triage.py 8.8.8.8
 python automation-scripts/soc_auto_triage.py <64-character-sha256>
 python automation-scripts/soc_auto_triage.py ./sample.bin
-python automation-scripts/analyze_auth_events.py sample-data/windows-auth-events.jsonl --threshold 2
+python automation-scripts/analyze_auth_events.py sample-data/auth-triage-case.jsonl --min-failures 3 --window-minutes 5 --min-distinct-users 3
 ~~~
 
 PowerShell environment variables:
@@ -124,11 +136,11 @@ Open http://127.0.0.1:8080. The service is loopback-bound for local practice. St
 ~~~bash
 python -m pip install -r automation-scripts/requirements.txt pyyaml
 python -m unittest discover -s tests -v
-python -m py_compile automation-scripts/soc_auto_triage.py
+python -m py_compile automation-scripts/*.py tests/*.py
 python -c "import yaml; yaml.safe_load(open('detection-rules/sigma/windows_suspicious_powershell.yml', encoding='utf-8'))"
 ~~~
 
-GitHub Actions runs unit tests, Python compilation, and YAML parsing. These checks do not prove external APIs, Docker runtime, Wazuh, Splunk, or Sentinel have been deployed or tested.
+GitHub Actions runs unit tests, compiles all Python scripts and tests, and validates repository YAML, JSONL, and XML artifacts. These checks do not prove external APIs, Docker runtime, Wazuh, Splunk, or Sentinel have been deployed or tested.
 
 ## Tool and skill transparency
 
