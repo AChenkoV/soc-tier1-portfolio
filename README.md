@@ -38,6 +38,7 @@ This repository demonstrates a structured Tier 1 workflow: validate an alert, co
 | Detection engineering | [Sigma encoded PowerShell rule](./detection-rules/sigma_encoded_powershell.yml) | Windows process-creation detection and tuning notes |
 | Automation | [IOC enrichment CLI](./automation-scripts/soc_auto_triage.py) | Python, REST APIs, validation, timeouts, explicit uncertainty |
 | Lab environment | [CyberChef Compose service](./lab-deployment/docker-compose.yml) | Local-only container deployment |
+| Evidence guidance | [Screenshot evidence folder](./screenshots/) | Checklist for adding genuine, privacy-safe lab screenshots |
 
 ## Skills and workflow
 
