@@ -56,7 +56,7 @@ The bundled IPs are reserved documentation ranges, not real indicators. Validate
 |---|---|
 | Recruiter / hiring manager | [Recruiter Brief](./RECRUITER_BRIEF.md) |
 | SOC team lead | [Investigation template](./docs/investigation-template.md) · [MITRE coverage](./docs/mitre-coverage.md) |
-| Technical reviewer | [Lab architecture](./lab/architecture.md) · [Detection rules](./detection-rules/) |
+| Technical reviewer | [Wazuh live lab deployment](./lab-deployment/wazuh/README.md) · [Lab architecture](./lab/architecture.md) · [Detection rules](./detection-rules/) |
 | Learner | [Lab setup guide](./lab/setup-guide.md) · [Skills matrix](./docs/skills-matrix.md) · [90-day SOC challenge](./docs/90-DAY-SOC-CHALLENGE.md) |
 | Candidate preparing for interviews | [Technical interview lab](./docs/TECHNICAL-INTERVIEW-LAB.md) · [SOC ticket template](./docs/SOC-TICKET-TEMPLATE.md) |
 
@@ -67,7 +67,7 @@ The bundled IPs are reserved documentation ranges, not real indicators. Validate
 | Investigations | [01 RDP](./incident-reports/01-rdp-bruteforce-sysmon.md), [02 phishing](./incident-reports/02-phishing-vba-dropper.md), [03 possible C2](./incident-reports/03-c2-beaconing-wireshark.md), [04 benign PowerShell](./incident-reports/04-false-positive-admin-script.md), [05 account compromise](./incident-reports/05-account-compromise-investigation.md), [06 PowerShell](./incident-reports/06-suspicious-powershell.md), [07 DNS](./incident-reports/07-dns-anomaly.md), [08 SIEM](./incident-reports/08-siem-alert-triage.md), [09 malware](./incident-reports/09-malware-alert-triage.md) | Evidence, timeline, verdict, confidence, escalation |
 | Detection | [Sigma](./detection-rules/sigma/), [Wazuh](./detection-rules/wazuh/), [Splunk SPL](./detection-rules/splunk/), [Sentinel KQL](./detection-rules/kql/) | Starter logic requiring platform validation |
 | Response | [Ransomware](./playbooks/SOP-01-ransomware-triage.md), [Phishing](./playbooks/phishing-triage.md), [Brute force](./playbooks/brute-force-triage.md), [PowerShell](./playbooks/suspicious-powershell.md) | Tier 1 decision points and escalation boundaries |
-| Lab | [Architecture](./lab/architecture.md), [Setup guide](./lab/setup-guide.md), [CyberChef Compose](./lab-deployment/docker-compose.yml) | Safe lab design and local analysis utility |
+| Lab | [Wazuh SOC lab](./lab-deployment/wazuh/README.md), [Architecture](./lab/architecture.md), [Setup guide](./lab/setup-guide.md), [CyberChef Compose](./lab-deployment/docker-compose.yml) | Official Wazuh Manager/Indexer/Dashboard deployment and Windows Sysmon endpoint enrollment; CyberChef remains a separate utility |
 | Automation | [IOC enrichment CLI](./automation-scripts/soc_auto_triage.py), [authentication analyzer](./automation-scripts/analyze_auth_events.py), [tool guide](./automation-scripts/README.md), [tests](./tests/) | Python, offline event analysis, REST APIs, validation, mocked tests |
 | Sample data | [Windows](./sample-data/windows-auth-events.jsonl), [Linux](./sample-data/linux-auth-events.jsonl), [Network](./sample-data/README.md) | Synthetic data for practice |
 | Analyst docs | [Skills matrix](./docs/skills-matrix.md), [MITRE map](./docs/mitre-coverage.md), [Case template](./docs/investigation-template.md), [CV template](./docs/CV-TEMPLATE.md), [interview prep](./docs/INTERVIEW-PREP.md), [2027 roadmap](./docs/CAREER-PREP-2027.md) | Transparent scope, consistent notes, career preparation |
@@ -122,6 +122,10 @@ $env:VT_API_KEY = "your_key"
 ~~~
 
 **Privacy:** external lookups disclose the queried public IP or hash to the provider. Never submit confidential, personal, customer, or restricted indicators unless policy permits it. A missing report or zero detections is not a clean verdict.
+
+## Deploy the Wazuh SOC lab
+
+The [Wazuh lab guide](./lab-deployment/wazuh/README.md) includes a bootstrap script for the official single-node stack and a Windows endpoint enrollment script with Sysmon telemetry. This is a reproducible deployment package; it is **not yet evidence that the environment has been executed on the author's machine**. Add genuine screenshots and validation notes only after running it.
 
 ## Run local CyberChef
 
