@@ -23,7 +23,7 @@
 
 <p align="center">
 <a href="https://tryhackme.com/p/skitalec">
-<img src="./assets/tryhackme-stats.webp" alt="TryHackMe profile statistics: GURU rank, Level 12, 50,361 points, 169 rooms completed and 15 badges" width="285">
+<img src="./assets/tryhackme-stats.svg" alt="TryHackMe profile statistics: GURU rank, Level 12, 50,361 points, 169 rooms completed and 15 badges" width="285">
 </a>
 </p>
 
